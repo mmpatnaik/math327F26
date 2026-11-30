@@ -1,10 +1,13 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage{../notes/math327-lecture}
 \usepackage{booktabs}
+\usepackage{needspace}
+\usepackage{tikz}
 
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\F}{\mathbb{F}}
 \newcommand{\p}{\mathfrak{p}}
+\newcommand{\solution}{\par\smallskip\noindent\textbf{Solution.}\enspace}
 \setlist[enumerate]{label=(\alph*),leftmargin=*,itemsep=0.65em}
 \pagestyle{plain}
 \hypersetup{pdftitle={Final Exam Solutions, MATH 327, December 12, 2025},
@@ -20,15 +23,29 @@
 
 \section*{1. Subgroups and homomorphisms}
 \begin{enumerate}
-\item The subset $\{1,a\}$ is a subgroup if and only if $a^2=1$.
+\item (2 pts) Let $G$ be a group and $1\ne a\in G$. Under what
+conditions on $a$ is the subset $\{1,a\}$ also a subgroup?
+\solution
+The subset $\{1,a\}$ is a subgroup if and only if $a^2=1$.
 We must have $a=a^{-1}$, since $a^{-1}$ lies in the subgroup and
 $a\ne 1$. Conversely, if $a^2=1$, then $\{1,a\}=\langle a\rangle$.
 
-\item $\varphi$ is a homomorphism of the underlying additive groups
+\item (2 pts) Let $(R,+_R,\cdot_R,0_R,1_R)$ and
+$(S,+_S,\cdot_S,0_S,1_S)$ be two commutative rings. If $\varphi$ is
+a homomorphism of rings, in what sense is it also a homomorphism
+of groups?
+\solution
+$\varphi$ is a homomorphism of the underlying additive groups
 $(R,+_R,0_R)\to(S,+_S,0_S)$, since
 $\varphi(a+_R b)=\varphi(a)+_S\varphi(b)$.
 
-\item For $h\in H$ and $k\in K$, write
+\item (3 pts) Let $G$ be a group and $H,K\subset G$ normal subgroups
+such that $H\cap K=\{1\}$. Show
+\[
+  hk=kh\qquad\text{for all }h\in H,\ k\in K.
+\]
+\solution
+For $h\in H$ and $k\in K$, write
 \[
   hkh^{-1}k^{-1}=(hkh^{-1})k^{-1}=h(kh^{-1}k^{-1}).
 \]
@@ -36,7 +53,11 @@ By normality, the first expression on the right lies in $K$ and the
 second lies in $H$. Thus the commutator lies in $H\cap K=\{1\}$
 and $hk=kh$.
 
-\item False. The two follow-up instructions in the archived question
+\item (3 pts) Let $G$ be a group and $H,K$ be proper subgroups
+(i.e.\ $H,K\subsetneq G$). \textit{True/False:} $G$ can be the union
+of $H$ and $K$. If true, give a proof. If false, give a counterexample.
+\solution
+False. The two follow-up instructions in the archived question
 are reversed. If $G=H\cup K$, pick $x\in G\setminus H$ and
 $y\in G\setminus K$. Then $x\in K$ and $y\in H$. Consider $xy$.
 If $xy\in K$, then $y=x^{-1}(xy)\in K$, a contradiction.
@@ -46,7 +67,19 @@ So $xy\notin H\cup K$, a contradiction.
 
 \section*{2. Conjugacy classes in \texorpdfstring{$S_6$ and $A_6$}{S6 and A6}}
 \begin{enumerate}
-\item Put $Z=Z_{S_n}(\sigma)$, so $Z_{A_n}(\sigma)=Z\cap A_n$.
+\item (6 pts) Let $A_n\subset S_n$ denote the alternating and symmetric
+groups. For $\sigma\in A_n$ show
+\[
+  C_{A_n}(\sigma)=C_{S_n}(\sigma)
+  \qquad\text{if and only if}\qquad Z_{S_n}(\sigma)\not\subset A_n,
+\]
+where $C_{A_n}(\sigma)$ and $C_{S_n}(\sigma)$ denote the conjugacy
+classes of $\sigma$ in $A_n$ and $S_n$ respectively, and
+$Z_{S_n}(\sigma)$ is its centralizer in $S_n$. What can you say about
+the sizes of $C_{A_n}(\sigma)$ and $C_{S_n}(\sigma)$ when they
+are not equal?
+\solution
+Put $Z=Z_{S_n}(\sigma)$, so $Z_{A_n}(\sigma)=Z\cap A_n$.
 The result is immediate for $n=1$. For $n\geq 2$, orbit--stabilizer gives
 \[
   |C_{S_n}(\sigma)|=\frac{|S_n|}{|Z|},\qquad
@@ -59,7 +92,12 @@ has half the size of the $S_n$-class. The same count applies to every
 element of the $S_n$-class, so it splits into two $A_n$-classes of
 equal size.
 
-\item If a cycle type has $m_j$ cycles of length $j$, its centralizer
+\Needspace{9\baselineskip}
+\item (4 pts) Use the above to compute the class equation of $S_6$
+and $A_6$. Describe your reasoning carefully for full credit (you are
+allowed to use the above, even if you do not solve them).
+\solution
+If a cycle type has $m_j$ cycles of length $j$, its centralizer
 has order $\prod_j j^{m_j}m_j!$. A commuting permutation can rotate
 each cycle and permute cycles of equal length. This gives the
 $S_6$ class sizes below.
@@ -84,7 +122,6 @@ $6$         & 120 & \textemdash \\
 \bottomrule
 \end{tabular}
 \end{center}
-\pagebreak
 
 The odd cycle types do not occur in $A_6$. For the identity and a
 single $3$-cycle, a transposition of fixed points lies in the
@@ -101,31 +138,57 @@ the $5$-cycle class splits. The class equations are
 \end{enumerate}
 
 \section*{3. Groups of order 30}
+Let $G$ be a group of order $30$.
 \begin{enumerate}
-\item By Sylow, $s_5\equiv1\pmod 5$ and $s_5\mid 6$, so $s_5=1$ or
+\item (5 pts) Show that there is either a $3$-Sylow or a $5$-Sylow
+subgroup which is normal.
+\solution
+By Sylow, $s_5\equiv1\pmod 5$ and $s_5\mid 6$, so $s_5=1$ or
 $6$. If $s_5=1$, the Sylow $5$-subgroup is normal. If $s_5=6$, there
 are $24$ elements of order $5$, since distinct subgroups of order $5$
 meet only in the identity. Now $s_3\mid 10$ and $s_3\equiv1\pmod 3$,
 so $s_3=1$ or $10$. If $s_3=10$, there would also be $20$ elements
 of order $3$, a contradiction. Hence $s_3=1$ in this case.
 
-\item At least one of $H$ and $K$ is normal in $G$, so $HK=KH$ is a
+\item (2 pts) If $H$ and $K$ denote any of the Sylow $3$ and $5$
+subgroups, show that their product $HK:=\{hk\mid h\in H,\ k\in K\}$
+is a normal subgroup.
+
+\textit{Note:} You are being asked to verify both that it is a
+subgroup and that it is normal.
+\solution
+At least one of $H$ and $K$ is normal in $G$, so $HK=KH$ is a
 subgroup. Since $H\cap K=\{1\}$, it has order
 $|H||K|=15$. It has index two in $G$, so it is normal.
 
-\item In a group of order $15$, the Sylow numbers satisfy
+\item (3 pts) Show that $HK\cong C_{15}$, the cyclic group of order
+$15$.
+\solution
+In a group of order $15$, the Sylow numbers satisfy
 $s_5\mid 3$, $s_5\equiv1\pmod 5$, $s_3\mid 5$, and
 $s_3\equiv1\pmod 3$. Thus $s_3=s_5=1$. Applied to $HK$, this
 shows that $H$ and $K$ are both normal in $HK$. By part 1(c) they
 commute elementwise, and $HK\cong C_3\times C_5\cong C_{15}$.
 
-\item Conjugation by $y$ is an automorphism of $HK$, so $yxy^{-1}=x^j$
+\Needspace{7\baselineskip}
+\item (3 pts) Denote the generator of $HK$ by $x$, and let $L$ be a
+Sylow $2$-group with generator $y$. Show that the only possibilities
+are $yxy^{-1}=x^j$ for $j=1,4,11,14$.
+\solution
+Conjugation by $y$ is an automorphism of $HK$, so $yxy^{-1}=x^j$
 for some $j$ modulo $15$. Since $y^2=1$, conjugating twice gives
 $x=x^{j^2}$, or $j^2\equiv1\pmod{15}$. Modulo $3$ and modulo $5$,
 $j$ must be independently $1$ or $-1$. The four possibilities
 modulo $15$ are $1,4,11,14$.
 
-\item Since $HK$ has index two and $y\notin HK$, they generate $G$.
+\item (1 point) The four possible groups of order $30$ turn out to
+be the cyclic group $C_{30}$, the dihedral group $D_{15}$, and
+direct products $C_5\times S_3$ and $C_3\times D_5$. Match up these
+four possibilities to the ones you found in the last part, i.e.,
+which value of $j$ corresponds to which group?
+(\textit{Note:} the dihedral group $D_n$ has size $2n$.)
+\solution
+Since $HK$ has index two and $y\notin HK$, they generate $G$.
 The sign of $j$ modulo $3$ describes the action on $C_3$, and
 the sign modulo $5$ describes the action on $C_5$. A sign of $1$
 means the action is trivial, and a sign of $-1$ means inversion.
@@ -144,13 +207,26 @@ both factors gives inversion on $C_{15}$.
 
 \section*{4. Prime ideals and intersections}
 \begin{enumerate}
-\item A prime ideal is understood to be proper, so $R/\p$ is nonzero.
+\item (3 pts) Recall that a prime ideal $\p\subset R$ is an ideal
+such that if $a,b\in R$ and $ab\in\p$, either $a\in\p$ or
+$b\in\p$. Show that an ideal is prime if and only if $R/\p$ is an
+integral domain.
+\solution
+A prime ideal is understood to be proper, so $R/\p$ is nonzero.
 The product $(a+\p)(b+\p)$ is zero if and only if $ab\in\p$.
 By primeness this implies $a\in\p$ or $b\in\p$, which says
 $a+\p=0$ or $b+\p=0$. Conversely, the same implication follows
 from the absence of zero divisors in $R/\p$.
 
-\item The intersection $I$ contains zero and is closed under
+\item (3 pts) Let $R$ be a ring with a prime ideal $\p$ and
+arbitrary ideals $I_1,\ldots,I_n$. Argue that
+\[
+  I:=I_1\cap\cdots\cap I_n
+\]
+is again an ideal \textit{and} that if $I\subset\p$, then there
+exists some $j=1,\ldots,n$ so that $I_j\subset\p$.
+\solution
+The intersection $I$ contains zero and is closed under
 subtraction and multiplication by arbitrary elements of $R$, since
 each $I_j$ has these properties. Suppose $I\subseteq\p$ and no $I_j$
 is contained in $\p$. Choose $a_j\in I_j\setminus\p$ for each $j$.
@@ -158,14 +234,24 @@ Then $a_1\cdots a_n\in I_j$ for every $j$, so the product is in
 $I\subseteq\p$. Repeatedly applying primeness shows that some
 $a_j\in\p$, a contradiction.
 
-\item False. In $\Z$, let $\p=(0)$ and consider the ideals
+\item (2 pts) True/False: does the above statement hold for an
+infinite collection of ideals $I_1,I_2,\ldots$, \textit{i.e.,} if
+$I:=\bigcap_{n=1}^{\infty} I_n$ is contained in some prime ideal
+$\p$, is it the case that some $I_j\subset\p$? If true, give a
+proof. If false, give a counterexample. \textit{Hint:} Think
+about $\Z$.
+\solution
+False. In $\Z$, let $\p=(0)$ and consider the ideals
 $(2),(3),(4),\ldots$. The only integer divisible by every integer
 $n\geq2$ is zero, so $\bigcap_{n\geq2}(n)=(0)$. None of these ideals
 is contained in $(0)$.
 \end{enumerate}
 
-\clearpage
+\Needspace{15\baselineskip}
 \section*{5. The quotient of \texorpdfstring{$\Z[x]$}{Z[x]}}
+(8 pts) Describe the quotient ring $\Z[x]/(3x-4,\,2x^2-5)$
+as explicitly as possible.
+\solution
 Let $I=(3x-4,\,2x^2-5)$. Since
 \[
   2(3x+4)(3x-4)-9(2x^2-5)=13,
@@ -186,15 +272,44 @@ In particular, the quotient has $13$ elements and the class of $x$
 corresponds to $10$.
 
 \section*{6. The Eisenstein integers}
+(10 pts) Let $\omega:=e^{2\pi i/3}\in\C$ be a complex cube root of
+$1$, i.e., $\omega^3=1$ and $\omega\ne1$ (see figure below). Show
+that the \textit{Eisenstein integers}
+\[
+  \Z[\omega]:=\{a+b\omega\mid a,b\in\Z\}
+\]
+can be equipped with a natural ring structure.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+  \foreach \x in {-3,...,3}
+    \foreach \y in {-3,...,3}
+      \fill ({\x-0.5*\y},{0.866*\y}) circle (2pt);
+  \draw[thick,dashed] (1,0) -- (0.5,0.866) -- (-0.5,0.866)
+    -- (-1,0) -- (-0.5,-0.866) -- (0.5,-0.866) -- cycle;
+  \draw[->,thick] (0,0) -- (1,0) node[right] {$1$};
+  \draw[->,thick] (0,0) -- (-0.5,0.866) node[left] {$\omega$};
+  \node[above right] at (0,0) {$0$};
+\end{tikzpicture}
+\end{center}
+
 \begin{enumerate}
-\item Addition is componentwise. Using $\omega^2=-1-\omega$, we get
+\item (3 pts) Describe the ring structure and multiplication
+explicitly in $\Z[\omega]$.
+
+\textit{Hint:} As $\omega^3=1$ but $\omega\ne1$, we must have
+$\omega^2+\omega+1=0$.
+\solution
+Addition is componentwise. Using $\omega^2=-1-\omega$, we get
 \[
   (a+b\omega)(c+d\omega)=(ac-bd)+(ad+bc-bd)\omega.
 \]
 The set is closed under addition, additive inverses and multiplication,
 and it contains $0$ and $1$. It is therefore a subring of $\C$.
 
-\item Let the size function be $\sigma(\alpha)=|\alpha|^2$. Since
+\item (7 pts) Argue that $\Z[\omega]$ is a Euclidean domain.
+\solution
+Let the size function be $\sigma(\alpha)=|\alpha|^2$. Since
 $\overline{\omega}=\omega^2$ and $\omega+\omega^2=-1$, we have
 \[
   \sigma(a+b\omega)=a^2-ab+b^2,
