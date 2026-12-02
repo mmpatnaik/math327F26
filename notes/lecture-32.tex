@@ -1,294 +1,348 @@
 \documentclass[reqno,11pt]{amsart}
 \usepackage{math327-lecture}
 \usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{calc}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\F}{\mathbb{F}}
 \newcommand{\Nm}{\operatorname{N}}
-\lectureinfo{32}{Dec. 2, 2026}{Irreducibles, Primes, and Unique Factorization Domains}
-\artinsections{12.2}
+\lectureinfo{32}{Dec. 2, 2026}{Adjoining Elements, Integral Domains, and Euclidean Domains}
+\artinsections{11.5; 12.2}
 
 % Typeset from handwritten Lecture 34, Dec. 3, 2025, pp. 1--11.
 \begin{document}
 \raggedbottom
 \makelecturetitle
 
-\section{Units, associates, primes, and irreducibles}
+\newcommand{\Q}{\mathbb{Q}}
 
-Last time we met the inclusions
+\section{Adjunction of elements}
+
+We review material from the last lecture and introduce some new notation.
+Suppose $R$ is a commutative ring with $1$, contained in a commutative
+ring $S$ with the same identity, and let $\alpha\in S$ satisfy an equation
+of the form
+\be{} \label{alpha-eq}
+  b_n\alpha^n+\cdots+b_1\alpha+b_0=0,
+  \qquad b_i\in R,\quad b_n\neq0,\quad n\geq1.
+\ee
+For example, take $R=\R$, $S=\C$, and $\alpha=i$, so that
+$i^2+1=0$; or take $R=\Q$, $S=\R$, and $\alpha=\sqrt[3]{2}$,
+so that $\alpha^3-2=0$.
+
+Suppose now that $R=F$ is a field. Dividing \eqref{alpha-eq} by the
+nonzero leading coefficient $b_n$, we obtain a monic polynomial
+that vanishes at $\alpha$. Choose a monic polynomial
 \[
-  \{\text{Euclidean domains}\}\subset\{\text{PIDs}\}\subset\{\text{UFDs}\},
+  f(x)=x^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0\in F[x]
 \]
-where UFD stands for \emph{unique factorization domain}. Today we
-define UFDs and prove the second inclusion. We begin with some
-preliminaries. Throughout, $R$ is a commutative ring with $1$.
+of smallest degree among all nonzero polynomials satisfying
+$f(\alpha)=0$.
 
-\begin{define}[Units and associates]
-An element $u\in R$ is a \emph{unit} if $u$ has an inverse in $R$.
-Two elements $a,b\in R$ are \emph{associates}, written $a\sim b$,
-if $a=bu$ for some unit $u$.
+We claim that $f$ is unique. Suppose $g$ is another monic polynomial
+of the same smallest degree $n$ with $g(\alpha)=0$. By division with
+remainder, write
+\[
+  f=qg+r,\qquad r=0\ \text{or}\ \deg r<n.
+\]
+Evaluating at $\alpha$ gives $r(\alpha)=0$. If $r$ were nonzero, it
+would contradict the minimality of $n$. Thus $r=0$, so $g\mid f$.
+Since $f$ and $g$ are monic of the same degree, $q=1$ and $f=g$.
+
+\begin{define}[Minimal polynomial]
+For a field $F$ and an element $\alpha$ as above, the unique monic
+polynomial of smallest degree among the nonzero polynomials in $F[x]$
+that vanish at $\alpha$ is called the \emph{minimal polynomial of
+$\alpha$ over $F$}. It is sometimes denoted by $f_\alpha(x)$.
 \end{define}
 
-% NOTE: the handwritten definitions omit the standing conditions
-% "nonzero and not a unit" for primes and irreducibles; these are
-% the standard conventions and are added here.
-\begin{define}[Prime and irreducible elements]
-Let $p,x\in R$ be nonzero nonunits.
+\begin{lemma}[Minimal polynomials and irreducibility]
+\label{lem:minimal-polynomial-irreducible}
+Let $F\subseteq S$ be fields, and let $\alpha\in S$ satisfy a nonzero
+polynomial equation over $F$. Then $f_\alpha$ is the unique monic
+irreducible polynomial in $F[x]$ that vanishes at $\alpha$.
+
+\end{lemma}
+\begin{proof}
+If $f_\alpha=uv$ with both factors of positive degree, then
+$u(\alpha)v(\alpha)=0$. Since $S$ is a field, one of these factors
+vanishes at $\alpha$. Its degree is less than $\deg f_\alpha$,
+contradicting minimality. Thus $f_\alpha$ is irreducible.
+
+For any $g\in F[x]$ with $g(\alpha)=0$, divide by $f_\alpha$:
+\[
+  g=qf_\alpha+r,\qquad r=0\ \text{or}\ \deg r<\deg f_\alpha.
+\]
+Then $r(\alpha)=0$, so minimality forces $r=0$. Hence $f_\alpha\mid g$.
+If $g$ is irreducible, the factorization $g=qf_\alpha$ forces $q$
+to be a nonzero constant, since $f_\alpha$ has positive degree.
+Thus $g=c f_\alpha$ with $c\in F^\times$. If $g$ is also monic,
+then $c=1$, so $g=f_\alpha$.
+\end{proof}
+
+\begin{define}[Adjoining an element]
+Let $F$ be a subfield of a field $S$, and let $\alpha\in S$ satisfy
+a nonzero polynomial equation over $F$. The smallest subfield of $S$
+containing $F$ and $\alpha$ is denoted by $F(\alpha)$ and is called
+the \emph{field obtained by adjoining $\alpha$ to $F$}. We will show that
+\be{}
+  F(\alpha)\cong F[x]/(f_\alpha(x)),
+\ee
+where $f_\alpha(x)$ is the minimal polynomial of $\alpha$ over $F$.
+\end{define}
+
+Why is $F[x]/(f_\alpha)$ a field? By the correspondence theorem, its
+ideals correspond to the ideals of $F[x]$ containing $(f_\alpha)$.
+Since $F[x]$ is a PID, any such ideal has the form $J=(g)$.
+Suppose there were an ideal strictly between $(f_\alpha)$ and $F[x]$:
+\[
+  (f_\alpha)\subsetneq J=(g)\subsetneq F[x].
+\]
+Then $g\mid f_\alpha$, so write $f_\alpha=gq$. The strict inclusions
+imply that both $g$ and $q$ have positive degree, and hence both have
+degree less than $\deg f_\alpha$. Evaluating at $\alpha$ gives
+\[
+  0=f_\alpha(\alpha)=g(\alpha)q(\alpha).
+\]
+Since $S$ is a field, either $g(\alpha)=0$ or $q(\alpha)=0$.
+Either possibility contradicts the minimality of $\deg f_\alpha$.
+Thus there are no such ideals $J$ and so $F[x]/(f_\alpha)$ is a field.
+
+
+\begin{example}
+Determine $\Q(\omega)$, where $\omega\in\C$ satisfies $\omega^3=1$
+and $\omega\neq1$.
+
+Since
+\[
+  0=\omega^3-1=(\omega-1)(\omega^2+\omega+1)
+\]
+and $\omega\neq1$, we have $\omega^2+\omega+1=0$.
+The polynomial $x^2+x+1$ has no rational roots: by the rational root
+test, the only possible roots are $\pm1$, and neither is a root.
+Since it has degree two, it is irreducible over $\Q$. Thus
+\[
+  f_\omega(x)=x^2+x+1,\qquad
+  \Q(\omega)\cong\Q[x]/(x^2+x+1).
+\]
+Every element has a unique expression $a+b\omega$, with $a,b\in\Q$.
+In particular,
+\[
+  \Q(\omega)=\{a+b\omega:a,b\in\Q\},
+\]
+with basis $1,\omega$ over $\Q$. Addition is componentwise, and
+multiplication uses $\omega^2=-\omega-1$:
+\[
+  (a+b\omega)(c+d\omega)
+  =(ac-bd)+(ad+bc-bd)\omega.
+\]
+We can also see directly that every nonzero element is invertible:
+\[
+  (a+b\omega)^{-1}
+  =\frac{(a-b)-b\omega}{a^2-ab+b^2}.
+\]
+Indeed, the product of $a+b\omega$ and $(a-b)-b\omega$ is
+$a^2-ab+b^2=(a-b/2)^2+3b^2/4$, which is nonzero unless $a=b=0$.
+\end{example}
+
+\Needspace{6\baselineskip}
+\begin{example}[A field with twenty-seven elements]
+We construct a degree-three field extension of $\F_3$ using
+\[
+  f(x)=x^3-x-1\in\F_3[x].
+\]
+For each $a\in\F_3$, we have $a^3=a$, so $f(a)=-1=2\neq0$.
+Thus $f$ has no root in $\F_3$. A reducible cubic over a field must
+have a linear factor, so $f$ is irreducible. Consequently,
+\[
+  K=\F_3[x]/(x^3-x-1)
+\]
+is a field. Let $\alpha$ be the residue class of $x$. Then
+\[
+  \alpha^3=\alpha+1,
+\]
+and every element of $K$ has a unique expression
+$a+b\alpha+c\alpha^2$, with $a,b,c\in\F_3$. Hence
+\[
+  K=\F_3(\alpha)
+   =\{a+b\alpha+c\alpha^2:a,b,c\in\F_3\}
+\]
+has $3^3=27$ elements. The minimal polynomial of $\alpha$ over
+$\F_3$ is $x^3-x-1$, and $1,\alpha,\alpha^2$ form a basis over
+$\F_3$. Thus $[K:\F_3]=3$.
+
+All coefficient arithmetic is modulo $3$. Addition is componentwise.
+To multiply, expand and reduce using
+$\alpha^3=\alpha+1$ and $\alpha^4=\alpha^2+\alpha$.
+For example,
+\[
+  (\alpha^2+1)(\alpha+1)
+  =\alpha^3+\alpha^2+\alpha+1
+  =\alpha^2+2\alpha+2.
+\]
+We can also find inverses using the defining relation. Since
+\[
+  \alpha(\alpha^2-1)=\alpha^3-\alpha=1,
+\]
+we have $\alpha^{-1}=\alpha^2-1=\alpha^2+2$.
+\end{example}
+
+\section{Integral domains, PIDs, and Euclidean domains}
+
+Throughout this section, rings are commutative with identity.
+
+\subsection{Integral domains and PIDs}
+
+\begin{define}[Integral domain]
+A nonzero ring $R$ is an \emph{integral domain} (or simply a \emph{domain})
+if whenever $ab=0$ in $R$, either $a=0$ or $b=0$.
+If $ab=0$ with $a\neq0$ and $b\neq0$, then $a$ and $b$ are called
+\emph{zero divisors}. Thus a domain is a nonzero ring without zero divisors.
+\end{define}
+
+A domain has the \emph{cancellation property}: if $ab=ac$ and
+$a\neq0$, then $b=c$. Indeed, $a(b-c)=0$ and $a\neq0$ force
+$b-c=0$.
+
+We will study the following hierarchy of domains:
+\[
+  \{\text{Euclidean domains}\}\ \subseteq\
+  \{\text{principal ideal domains}\}\ \subseteq\
+  \{\text{unique factorization domains}\}.
+\]
+
+\begin{define}[Principal ideal domain]
+A \emph{principal ideal domain} (PID) is a domain $R$ in which every
+ideal $I\subseteq R$ has the form $I=(f)$ for some $f\in R$.
+\end{define}
+
+\subsection{Euclidean domains}
+
+A Euclidean domain is a domain equipped with a size function that
+allows division with remainder.
+
+\begin{define}[Euclidean domain]
+A \emph{Euclidean domain} is a domain $R$ together with a map
+\[
+  \sigma:R\setminus\{0\}\to\Z_{\geq0},
+\]
+called a \emph{size function}, with the following property:
+if $a,b\in R$ and $a\neq0$, then there exist $q,r\in R$ such that
+\[
+  b=qa+r,
+\]
+where either $r=0$ or $\sigma(r)<\sigma(a)$.
+\end{define}
+
+\begin{remark}
+The size function is just a map of sets; it is not a homomorphism.
+\end{remark}
+
+\begin{example}[Euclidean domains]\leavevmode
 \begin{itemize}
-  \item $p$ is \emph{prime} if whenever $p\mid ab$, either $p\mid a$
-  or $p\mid b$.
-  \item $x$ is \emph{irreducible} if whenever $x=ab$, either $a$ or
-  $b$ is a unit (and then the other factor is an associate of $x$).
+  \item $\Z$, with $\sigma(m)=|m|$.
+  \item $\Q[x]$, with $\sigma(f)=\deg f$.
+  \item $\Z[i]$, the ring of \emph{Gaussian integers}, with
+  \[
+    \sigma(\alpha)=|\alpha|^2=m^2+n^2\qquad\text{for }\alpha=m+ni.
+  \]
 \end{itemize}
-\end{define}
-
-If $R$ is an integral domain (that is, $0\neq1$ and $ab=0$ implies $a=0$ or
-$b=0$), then every prime element is irreducible. The converse holds
-in a PID.
-
-\begin{remark}
-Divisibility can be phrased in terms of ideals:
-$a\mid b$ if and only if $(b)\subseteq(a)$.
-\end{remark}
-
-\begin{lemma}\label{lem:irred-prime}
-If $R$ is a PID, then every irreducible element of $R$ is prime.
-\end{lemma}
-\begin{proof}
-Let $q$ be irreducible with $q\mid ab$, and assume $q\nmid a$.
-We want to show $q\mid b$. Since $R$ is a PID,
-\[
-  (q,a)=(d)\qquad\text{for some }d\in R.
-\]
-Because $(q)\subseteq(d)$ and $(a)\subseteq(d)$, we have $d\mid q$
-and $d\mid a$. As $q$ is irreducible, $d\mid q$ forces $d$ to be
-either a unit or an associate of $q$. If $d\sim q$, then $d\mid a$
-gives $q\mid a$, contrary to our assumption. Hence $d$ is a unit,
-that is, $(q,a)=(1)$. So
-\[
-  rq+sa=1\qquad\text{for some }r,s\in R.
-\]
-Multiplying by $b$ gives
-\[
-  rqb+sab=b.
-\]
-Since $q\mid ab$ by assumption, $q$ divides the left-hand side, so
-$q$ divides the right-hand side, that is, $q\mid b$.
-\end{proof}
-
-\section{Unique factorization domains}
-
-What does it mean to factor an element $x\in R$? If $x$ is not
-irreducible, write $x=ab$ with neither factor a unit. If $a$ or $b$
-is not irreducible, factor it further, say $a=a'a''$ and $b=b'b''$,
-and continue:
-\[
-  x=ab=(a'a'')(b'b'')=\cdots.
-\]
-Does this process terminate?
-
-\begin{define}[Unique factorization domain]
-An integral domain $R$ is called a \emph{unique factorization
-domain} (UFD) if
-\begin{enumerate}[label=(\arabic*)]
-  \item factorization into irreducibles terminates, so every nonzero
-  nonunit is a product of irreducibles; and
-  \item whenever
-  \[
-    x=p_1\cdots p_s=q_1\cdots q_\ell
-  \]
-  with all $p_i,q_j$ irreducible, we have $s=\ell$ and, after
-  reordering, $p_i\sim q_i$ for every $i$.
-\end{enumerate}
-\end{define}
-
-\begin{example}
-The integers $\Z$ form a UFD.
 \end{example}
 
-\begin{proposition}\label{prop:pid-ufd}
-Every PID is a UFD.
-\end{proposition}
-\begin{proof}
-For now, assume that factorization terminates in PIDs; we return
-to this point in Section~\ref{sec:termination}. We prove uniqueness.
-Suppose $a\in R$ has two factorizations
+\Needspace{14\baselineskip}
+\begin{example}[Division with remainder in $\Z{[i]}$]
+Fix a nonzero $\alpha\in\Z[i]$, for instance $\alpha=2+i$.
+The principal ideal $(\alpha)$ consists of the multiples $z\alpha$
+with $z=m+ni\in\Z[i]$. Writing $\alpha=re^{i\theta}$ and
+$z=se^{i\varphi}$, we have
 \[
-  a=p_1\cdots p_r=q_1\cdots q_s
+  z\alpha=sr\,e^{i(\theta+\varphi)},
 \]
-with all $p_i,q_j$ irreducible. Since $R$ is a PID,
-Lemma~\ref{lem:irred-prime} shows that the $p_i$ and $q_j$ are also
-prime.
+so multiplication by $\alpha$ rotates by $\theta$ and scales by
+$|\alpha|=r$. It carries the unit square with vertices
+$0,1,i,1+i$ to a square of side $|\alpha|$; for $\alpha=2+i$,
+the vertex $1$ goes to $2+i$ and the vertex $i$ goes to
+$(2+i)i=-1+2i$. Hence the multiples of $\alpha$ form a square
+lattice of side length $|\alpha|$, tiling the plane by squares.
 
-The prime $p_1$ divides $q_1\cdots q_s$, so $p_1\mid q_j$ for some
-$j$. But $q_j$ is irreducible, so $p_1\sim q_j$; write $q_j=up_1$
-with $u$ a unit. Since we are in a domain, we may cancel $p_1$ and
-obtain
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \begin{scope}
+    \clip (-3.6,-2.6) rectangle (4.6,4.6);
+    \foreach \x in {-3,...,4} \foreach \y in {-2,...,4}
+      {\fill[gray] (\x,\y) circle (1.6pt);}
+    \foreach \n in {-4,...,4}
+      {\draw[dashed,red!70!black] ($(-8,-4)+\n*(-1,2)$) -- ($(8,4)+\n*(-1,2)$);}
+    \foreach \m in {-4,...,4}
+      {\draw[dashed,red!70!black] ($(4,-8)+\m*(2,1)$) -- ($(-4,8)+\m*(2,1)$);}
+  \end{scope}
+  \draw[->] (-3.6,0) -- (4.8,0);
+  \draw[->] (0,-2.6) -- (0,4.8);
+  \fill[red!70!black] (2,1) circle (2.6pt) node[above right] {$2+i$};
+  \fill[red!70!black] (-1,2) circle (2.6pt) node[above left] {$-1+2i$};
+  \fill[red!70!black] (1,3) circle (2.6pt) node[above right] {$1+3i$};
+  \fill[red!70!black] (0,0) circle (2.6pt);
+  \fill[green!50!black] (1,0) circle (2.6pt) node[below] {$1$};
+\end{tikzpicture}
+\end{center}
+
+Every point of the plane lies in one of these squares, and its
+distance to the nearest vertex of that square is at most half
+the diagonal,
 \[
-  p_2\cdots p_r=u\,q_1\cdots\widehat{q_j}\cdots q_s,
+  d=\tfrac12\sqrt{|\alpha|^2+|\alpha|^2}=\frac{|\alpha|}{\sqrt2},
+  \qquad\text{so}\qquad d^2<|\alpha|^2.
 \]
-where the hat means that $q_j$ is omitted. Absorbing $u$ into one
-of the remaining factors, which keeps it irreducible, we get two
-factorizations with fewer factors. Repeating (or inducting on $r$)
-gives $r=s$ and pairs the factors off into associates.
-\end{proof}
-
-\section{Termination of factorization}\label{sec:termination}
-
-\begin{proposition}\label{prop:acc}
-Let $R$ be an integral domain. The following are equivalent.
-\begin{enumerate}[label=(\arabic*)]
-  \item Factorization into irreducibles terminates.
-  \item $R$ does not contain a strictly increasing infinite chain of
-  principal ideals
-  \[
-    (a_1)\subsetneq(a_2)\subsetneq(a_3)\subsetneq(a_4)\subsetneq\cdots.
-  \]
-\end{enumerate}
-\end{proposition}
-\begin{proof}
-We show that (2) implies (1). Let $a_1\in R$, and assume that the
-factorization of $a_1$ does not terminate. Then we can write
+Therefore, given any $\beta\in\Z[i]$, we can find $q\in\Z[i]$ such
+that $q\alpha$ is a vertex of a square containing $\beta$ nearest to
+$\beta$, and then
 \[
-  a_1=a_2b_2,\qquad a_2=a_3b_3,\qquad a_3=a_4b_4,\qquad\ldots,
+  |\beta-q\alpha|^2\leq d^2<|\alpha|^2=\sigma(\alpha).
 \]
-where at each stage neither factor is a unit and the factorization
-of $a_{n+1}$ again does not terminate. Since $a_{n+1}\mid a_n$, we
-have $(a_n)\subseteq(a_{n+1})$; equality would make $b_{n+1}$ a unit
-(cancel in the domain), so $(a_n)\subsetneq(a_{n+1})$. This gives
-\[
-  (a_1)\subsetneq(a_2)\subsetneq(a_3)\subsetneq\cdots,
-\]
-contradicting (2). The converse is similar and left as an exercise.
-\end{proof}
-
-\begin{proposition}\label{prop:pid-terminates}
-If $R$ is a PID, then factorization terminates.
-\end{proposition}
-\begin{proof}
-By Proposition~\ref{prop:acc}, it suffices to rule out an infinite
-strictly increasing sequence of principal ideals
-\[
-  (f_1)\subsetneq(f_2)\subsetneq(f_3)\subsetneq\cdots.
-\]
-% NOTE: the handwritten notes say "sequence of prime ideals" here;
-% "principal ideals" is meant.
-
-\emph{Claim:} $J=\bigcup_{n=1}^\infty(f_n)$ is also an ideal.
-Indeed, if $a,b\in J$, then since the ideals are nested there is a
-single $n$ with $a,b\in(f_n)$; hence $a-b\in(f_n)\subseteq J$.
-Similarly $ra\in J$ for all $r\in R$.
-
-Since we are in a PID, $J=(b)$ for some $b$. But $b\in J$, so
-$b\in(f_n)$ for some $n$. Then
-\[
-  (b)\subseteq(f_n)\subsetneq(f_{n+1})\subsetneq\cdots\subseteq J=(b),
-\]
-which contradicts the strictly increasing nature of the sequence of
-ideals.
-\end{proof}
-
-This completes the proof of Proposition~\ref{prop:pid-ufd}, so
-\[
-  \{\text{Euclidean domains}\}\subset\{\text{PIDs}\}\subset\{\text{UFDs}\}.
-\]
-
-\begin{example}
-If $F$ is a field, then $F[x]$ is a PID, and therefore $F[x]$ is
-also a UFD.
+% NOTE: notes write |beta - q alpha| < |alpha|^2; the intended
+% (and needed) inequality is |beta - q alpha|^2 < |alpha|^2.
+Setting $r=\beta-q\alpha$, we get $\beta=q\alpha+r$ with $r=0$ or
+$\sigma(r)<\sigma(\alpha)$. So $\Z[i]$ is a Euclidean domain.
 \end{example}
 
-\begin{warningbox}
-The ring $\Z[x]$ is \emph{not} a PID. It is nevertheless a UFD, as
-we will see next time.
-\end{warningbox}
+\subsection{Euclidean domains are principal ideal domains}
 
-\section{A non-example: \texorpdfstring{$\Z[\sqrt{-5}]$}{Z[sqrt(-5)]}}
-
-Consider
-\[
-  \Z[\sqrt{-5}]=\{a+b\sqrt{-5}:a,b\in\Z\},
-\]
-with addition and multiplication inherited from
-$\Z[\sqrt{-5}]\subset\C$. In this ring,
-\[
-  6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5}).
-\]
-
-\emph{Claim:} these are not equivalent factorizations into
-irreducibles.
-
-\begin{remark}
-Compare with $\Z[i]$, where
-\[
-  5=(2+i)(2-i)=(1+2i)(1-2i).
-\]
-These two factorizations \emph{are} equivalent: for example,
-$1+2i=i(2-i)$ and $1-2i=-i(2+i)$.
-\end{remark}
-
-To show that $2$, $3$, $1+\sqrt{-5}$, and $1-\sqrt{-5}$ are
-irreducible and that $2$ and $3$ are not associates of
-$1\pm\sqrt{-5}$, introduce the norm.
-
-\begin{definition}[Norm]
-For $\alpha=m+n\sqrt{-5}\in\Z[\sqrt{-5}]$, define
-\[
-  \Nm(\alpha)=m^2+5n^2.
-\]
-\end{definition}
-
-\begin{lemma}\label{lem:norm-mult}
-For all $\alpha,\beta\in\Z[\sqrt{-5}]$,
-\[
-  \boxed{\Nm(\alpha\beta)=\Nm(\alpha)\Nm(\beta).}
-\]
-\end{lemma}
+\begin{theorem}\label{thm:ed-pid}
+Every Euclidean domain is a principal ideal domain.
+\end{theorem}
 \begin{proof}
-Write $\alpha=m+n\sqrt{-5}$ and $\beta=m'+n'\sqrt{-5}$. Then
+The argument follows what we did for $\Z$ and $\Q[x]$.
+Let $R$ be a Euclidean domain with size function $\sigma$, and let
+$I\subseteq R$ be an ideal. We want to find $f\in I$ such that
+$I=(f)$. If $I=(0)$, take $f=0$, so assume $I\neq(0)$.
+
+For each nonzero $x\in I$, consider $\sigma(x)\in\Z_{\geq0}$.
+Pick a smallest element of the nonempty set
 \[
-  \alpha\beta=(mm'-5nn')+(mn'+nm')\sqrt{-5},
+  \sigma(I)=\{\sigma(x):x\in I\setminus\{0\}\},
 \]
-so
+and let $f\in I\setminus\{0\}$ be an element attaining it.
+Clearly $(f)\subseteq I$. To show $I=(f)$, pick $a\in I$ and write
 \[
-  \Nm(\alpha\beta)=(mm'-5nn')^2+5(mn'+nm')^2.
+  a=qf+r,\qquad r=0\text{ or }\sigma(r)<\sigma(f).
 \]
-Expanding, the cross terms $\mp10mm'nn'$ cancel, and this equals
-\[
-  m^2m'^2+25n^2n'^2+5m^2n'^2+5n^2m'^2
-  =(m^2+5n^2)\bigl(m'^2+5n'^2\bigr)=\Nm(\alpha)\Nm(\beta).
-\]
+Since $I$ is an ideal, $r=a-qf\in I$. If $r\neq0$, then
+$\sigma(a-qf)<\sigma(f)$ contradicts the minimality of
+$\sigma(f)$. Hence $r=0$ and $a=qf\in(f)$.
 \end{proof}
 
-\begin{example}[$2$ is irreducible]
-We have $\Nm(2)=\Nm(2+0\cdot\sqrt{-5})=4$. Suppose $2=\alpha\beta$.
-Then
-\[
-  4=\Nm(2)=\Nm(\alpha)\Nm(\beta),
-\]
-so $\{\Nm(\alpha),\Nm(\beta)\}$ is $\{1,4\}$ or $\{2,2\}$. But
-$m^2+5n^2=2$ is impossible in integers, so no element of
-$\Z[\sqrt{-5}]$ has norm $2$. Hence one of $\alpha,\beta$ has norm
-$1$, and is therefore $\pm1$, a unit.
-\end{example}
-
-% NOTE: the handwritten lecture ends with the setup "alpha*beta = 1
-% implies N(alpha)N(beta) = 1"; the conclusion and the closing remark
-% for 3 and 1 +/- sqrt(-5) complete the argument as outlined on p. 9.
-Similarly, we can classify the units in $\Z[\sqrt{-5}]$. If
-$\alpha\beta=1$, then
-\[
-  \Nm(\alpha)\Nm(\beta)=\Nm(1)=1,
-\]
-so $\Nm(\alpha)=m^2+5n^2=1$. This forces $n=0$ and $m=\pm1$; thus
-the units of $\Z[\sqrt{-5}]$ are exactly $\pm1$.
-
 \begin{remark}
-The same argument applies to the other factors. Since
-$\Nm(3)=9$ and $\Nm(1\pm\sqrt{-5})=6$, a nontrivial factorization
-would require an element of norm $2$ or $3$, and $m^2+5n^2$ takes
-neither value. So all four elements are irreducible. Because the
-only units are $\pm1$, neither $2$ nor $3$ is an associate of
-$1\pm\sqrt{-5}$. Therefore $\Z[\sqrt{-5}]$ is not a UFD.
+The inclusion of Euclidean domains in PIDs is strict. For example,
+\[
+  \Z\Bigl[\tfrac12\bigl(1+\sqrt{-19}\bigr)\Bigr]
+\]
+is a PID but not a Euclidean domain. We omit the proof here.
 \end{remark}
+
+So far we have
+\[
+  \text{E.D.}\ \subsetneq\ \text{PID}\ \subseteq\ \text{UFD}.
+\]
+What is a UFD?
 
 \end{document}
