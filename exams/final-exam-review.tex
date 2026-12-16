@@ -1,0 +1,178 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\definecolor{courseblue}{HTML}{1F4E79}
+\definecolor{lightblue}{HTML}{EAF2F8}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Artin}[1]{\noindent\textbf{Artin sections:} #1.\par}
+\newcommand{\topic}[3]{\subsection*{#1. #2 \textnormal{(#3)}}}
+\setlist[itemize]{leftmargin=1.4em,topsep=0.14em,itemsep=0.24em,parsep=0pt,label=\ensuremath{\bullet}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.22em}
+\pagestyle{plain}
+\hypersetup{pdftitle={MATH 327 Final Exam Review Sheet},pdfsubject={Fall 2026 final exam coverage}}
+\begin{document}
+\begin{center}
+\colorbox{lightblue}{\begin{minipage}{0.94\textwidth}
+\vspace{0.5em}
+{\color{courseblue}\bfseries\Large Final Exam Review Sheet\hfill MATH 327}\\[0.35em]
+Algebra 1 \hfill Fall 2026\\
+Instructor: Manish Patnaik
+\vspace{0.5em}
+\end{minipage}}
+\end{center}
+\textbf{Date:} Tuesday, December 22, 2026, 5:30--8:30 p.m.\quad
+\textbf{Location:} BUS 1-09.\\
+\textbf{Format:} Closed book.\quad \textbf{Weight:} 50\%.\quad
+\textbf{Coverage:} Comprehensive (Lectures 1--32).
+
+\smallskip
+\textbf{Textbook references:} M. Artin, \emph{Algebra}, 2nd edition.
+
+\section*{Topics}
+\topic{1}{Groups and subgroups}{Lectures 1--2, 6--7}
+\Artin{2.1--2.4}
+\begin{itemize}
+\item Group axioms; uniqueness of the identity and inverses; cancellation; $(ab)^{-1}=b^{-1}a^{-1}$. Abelian groups. Examples: $(\Z,+)$, $(\Z/n\Z,+)$, $\GL_n(\R)$, $\SL_n(\R)$, and $S_n$.
+\item A nonempty subset $H$ is a subgroup if and only if $ab^{-1}\in H$ for all $a,b\in H$. A finite nonempty subset closed under multiplication is a subgroup. Intersections of subgroups are subgroups; unions need not be.
+\item Generated subgroups $\langle W\rangle$; cyclic subgroups $\langle x\rangle$; $\operatorname{ord}(x)=|\langle x\rangle|$. If $\operatorname{ord}(x)=n<\infty$, then $x^m=1$ iff $n\mid m$ and $\operatorname{ord}(x^k)=n/\gcd(n,k)$.
+\item Each subgroup of $\Z$ is $d\Z$ for a unique $d\ge0$. The proof divides by the least positive element of a nonzero subgroup. For $a,b$ not both zero, $a\Z+b\Z=\gcd(a,b)\Z$; the Euclidean algorithm and back-substitution give $\gcd(a,b)=ma+nb$. Divisibility reverses inclusion: $r\mid s$ iff $s\Z\subseteq r\Z$.
+\end{itemize}
+
+\topic{2}{Permutations and sign}{Lectures 2--5, 9}
+\Artin{1.5, 2.2, 2.5; 7.5}
+\begin{itemize}
+\item Two-line notation and disjoint cycle notation; rightmost factor acts first. Disjoint cycles commute. The order is the least common multiple of their lengths; a $k$-cycle has sign $(-1)^{k-1}$.
+\item The adjacent transpositions $s_i=(i\ i+1)$ generate $S_n$. The least length of an expression in the $s_i$ equals the inversion count $\#\{(i,j):i<j,\ p(i)>p(j)\}$. Right multiplication by $s_i$ swaps positions $i,i+1$, changing the count by one; sorting by adjacent inversions gives an expression of minimum length.
+\item The sign homomorphism $\sgn:S_n\to\{\pm1\}$ is given by $(-1)^{\ell(p)}$. For permutation matrices, $[p]e_i=e_{p(i)}$, $[pq]=[p][q]$, and $\det[p]=\sgn(p)$. Thus $A_n=\ker(\sgn)$ and $|A_n|=n!/2$ for $n\ge2$.
+\item In $S_3$, a $3$-cycle $x$ and a transposition $y$ satisfy $x^3=y^2=1$ and $yx=x^{-1}y$. Its proper subgroups are the trivial subgroup, three order-two subgroups, and the unique order-three subgroup $A_3$.
+\end{itemize}
+
+\newpage
+\topic{3}{Homomorphisms, cosets, and counting}{Lectures 7--14}
+\Artin{1.4--1.5, 2.5--2.9; 7.4--7.5}
+\begin{itemize}
+\item Homomorphisms preserve identity and inverses. The kernel and image are subgroups; a homomorphism is injective iff its kernel is trivial. The inverse of a bijective homomorphism is a homomorphism. Examples: reduction modulo $n$, determinant, and sign.
+\item Conjugation $a\mapsto gag^{-1}$ is an automorphism and preserves order. For permutations, \[\sigma(j_1\ \cdots\ j_r)\sigma^{-1}=(\sigma(j_1)\ \cdots\ \sigma(j_r)).\]
+\item A subgroup $N$ is normal iff $gNg^{-1}=N$ for every $g$, equivalently $gN=Ng$ for every $g$. Kernels are normal. A nontrivial group is simple if its only normal subgroups are $\{1\}$ and the whole group.
+\item Left cosets satisfy $aH=bH$ iff $b^{-1}a\in H$; right cosets satisfy $Ha=Hb$ iff $ab^{-1}\in H$. Cosets of either type partition $G$, and each has the size of $H$. Inversion gives a well-defined bijection $gH\mapsto Hg^{-1}$ from left to right cosets.
+\item \textbf{Lagrange's theorem:} if $G$ is finite, $|G|=[G:H]|H|$. In particular $|H|$ and all element orders divide $|G|$, and a group of prime order is cyclic. Every index-two subgroup is normal: its unique nontrivial left and right cosets both equal its complement.
+\item \textbf{Tower law:} for $K\le H\le G$ with the indices finite, $[G:K]=[G:H][H:K]$. For a homomorphism $\varphi$, the map $g\ker\varphi\mapsto\varphi(g)$ is a bijection of the set of left cosets with $\im\varphi$. For finite $G$, $|G|=|\ker\varphi|\,|\im\varphi|$.
+\item \textbf{Groups of order six:} a group of order six has elements $x$ of order three and $y$ of order two. The order-three subgroup has index two and is normal. Conjugation by $y$ sends $x$ to $x$ or $x^{-1}$, yielding $C_6$ or $S_3$, respectively.
+\end{itemize}
+
+\topic{4}{Correspondence and the map \texorpdfstring{$S_4\to S_3$}{S4 to S3}}{Lectures 15--16, 18}
+\Artin{2.10; 6.10}
+\begin{itemize}
+\item For $\varphi:G\to\mathcal G$ surjective with kernel $K$, the maps $H\mapsto\varphi(H)$ and $\mathcal H\mapsto\varphi^{-1}(\mathcal H)$ are inverse bijections between subgroups $H\le G$ containing $K$ and subgroups $\mathcal H\le\mathcal G$. They preserve inclusion and normality. For finite $H$, $|H|=|K|\,|\varphi(H)|$.
+\item The identity $\varphi^{-1}(\varphi(H))=H$ uses $K\subseteq H$: if $\varphi(g)=\varphi(h)$ with $h\in H$, then $h^{-1}g\in K$. The other composite is the identity by surjectivity.
+\item $S_4$ acts on the three pairings $12|34$, $13|24$, $14|23$. The images of $(12)$ and $(123)$ are a transposition and a $3$-cycle, so the map onto $S_3$ is surjective. The kernel $V$ consists of the identity and the three double transpositions. The subgroups above $V$ are $V$, three order-eight copies of $D_8$, $A_4$, and $S_4$.
+\end{itemize}
+
+\newpage
+\topic{5}{Group actions and dihedral groups}{Lectures 17--18, 21}
+\Artin{6.1, 6.4, 6.7--6.11; 7.2}
+\begin{itemize}
+\item An action is a map $G\times S\to S$ with $1\cdot s=s$ and $(gh)\cdot s=g\cdot(h\cdot s)$. Equivalently it is a homomorphism $G\to\operatorname{Sym}(S)$. Examples include permutations acting on letters, matrices acting on vectors, and polygon symmetries acting on vertices or diagonals.
+\item The orbit $\mathcal O_s=G\cdot s$ and the stabilizer $G_s=\{g:g\cdot s=s\}$ play different roles. Orbits partition $S$; one orbit means the action is transitive. The action kernel is $\bigcap_{s\in S}G_s$. If $s'=a\cdot s$, then $G_{s'}=aG_sa^{-1}$.
+\item \textbf{Orbit--stabilizer:} $gG_s\mapsto g\cdot s$ is a bijection from left cosets to $\mathcal O_s$, since $g\cdot s=h\cdot s$ iff $h^{-1}g\in G_s$. Thus $|\mathcal O_s|=[G:G_s]$, and for finite $G$, $|G|=|\mathcal O_s|\,|G_s|$. The bijection does not require $G_s$ to be normal.
+\item In $D_{2n}$, $n\ge3$, rotation $x$ and reflection $y$ satisfy $x^n=y^2=1$ and $yx=x^{-1}y$. The $2n$ elements are $x^k$ and $x^ky$ for $0\le k<n$. In particular $(x^iy)(x^jy)=x^{i-j}$ and each reflection squares to one.
+\end{itemize}
+
+\topic{6}{External and internal direct products}{Lectures 18--19}
+\Artin{2.11}
+\begin{itemize}
+\item $G_1\times G_2$ has componentwise operations and normal factor subgroups $G_1\times\{1\}$ and $\{1\}\times G_2$. For elements of finite orders the order of $(a,b)$ is $\operatorname{lcm}(\operatorname{ord}(a),\operatorname{ord}(b))$. Thus $C_r\times C_s$ is cyclic iff $\gcd(r,s)=1$.
+\item For subgroups $H,K\le G$, $HK$ is a subgroup iff $HK=KH$; this holds if either factor is normal in $G$. For finite $H,K$, $|HK|=|H||K|/|H\cap K|$, by counting the fibres of $(h,k)\mapsto hk$.
+\item If $H,K$ are both normal, $HK=G$, and $H\cap K=\{1\}$, then $H\times K\cong G$ via $(h,k)\mapsto hk$. The intersection condition gives unique expressions; the commutator lies in both subgroups, hence the factors commute.
+\end{itemize}
+
+\topic{7}{Quotient groups and the first isomorphism theorem}{Lectures 19--20}
+\Artin{2.12}
+\begin{itemize}
+\item For $N\trianglelefteq G$, $(aN)(bN)=abN$ is well defined. The quotient has identity $N$, inverses $(aN)^{-1}=a^{-1}N$, and quotient map $\pi(g)=gN$ with kernel $N$. Normality is also necessary for this coset product to be well defined.
+\item A map $f:G\to H$ factors uniquely through $\pi$ iff $N\subseteq\ker f$. Taking $N=\ker f$ gives $G/\ker f\cong\im f$ via $g\ker f\mapsto f(g)$.
+\item Examples: $\GL_n(\R)/\SL_n(\R)\cong\R^\times$ (determinant), $S_4/V\cong S_3$ (pairings), $S_n/A_n\cong\{\pm1\}$ for $n\ge2$ (sign), and $\R/\Z\cong\{z\in\C:|z|=1\}$ (the exponential $t\mapsto e^{2\pi it}$).
+\end{itemize}
+
+\newpage
+\topic{8}{Conjugacy and the class equation}{Lectures 22--24}
+\Artin{7.2--7.5}
+\begin{itemize}
+\item For the conjugation action on $G$, the orbit of $x$ is its conjugacy class $\mathcal O_G(x)$ and the stabilizer is its centralizer $Z_G(x)=\{g:gx=xg\}$. The center $Z(G)=\bigcap_x Z_G(x)$ consists of the elements whose classes are singletons.
+\item The class equation for a finite group, with one representative $x_i$ from each class, is
+\[
+  |G|=|Z(G)|+\sum_{x_i\notin Z(G)} [G:Z_G(x_i)].
+\]
+A subgroup is normal iff it is a union of conjugacy classes. In a finite group, its order both divides $|G|$ and is a sum of full class sizes including the identity class. Such a size condition alone does not imply closure.
+\item In $S_n$ the classes are indexed by cycle type. For $m_j$ cycles of length $j$, the centralizer has order $\prod_j j^{m_j}m_j!$: centralizing permutations rotate cycles and permute cycles of equal length. An $r$-cycle has order $r$ and sign $(-1)^{r-1}$.
+\item For $S_3$, the class equation is $6=1+3+2$. For $S_4$ the types $1^4$, $2\,1^2$, $3\,1$, $4$, and $2^2$ give $24=1+6+8+6+3$. In $S_5$ the types $1^5$, $2\,1^3$, $3\,1^2$, $4\,1$, $5$, $2^2\,1$, and $3\,2$ give $120=1+10+20+30+24+15+20$.
+\item \textbf{Splitting in $A_n$ ($n\ge2$):} for $x\in A_n$, $Z_{A_n}(x)=Z_{S_n}(x)\cap A_n$. If the $S_n$-centralizer contains an odd element, its intersection with $A_n$ has index two in it, so the two class sizes agree. Otherwise the $A_n$-class has half the size and the $S_n$-class splits into two equal $A_n$-classes.
+\item In $A_5$, a $3$-cycle is centralized by the transposition of its two fixed points, and a double transposition is centralized by either of its two factors. A $5$-cycle has cyclic centralizer of order five, containing only even permutations. Hence the $5$-cycle class splits and $60=1+20+15+12+12$.
+\item In $D_{2n}$, conjugation sends a rotation $x^k$ to $x^k$ or $x^{-k}$. The central rotations are $1$ and, for even $n$, $x^{n/2}$. Conjugation by $x$ sends $x^ky$ to $x^{k+2}y$; there is one reflection class if $n$ is odd and two if $n$ is even. In $D_{12}$ the class equation is $12=1+1+2+2+3+3$. The normal subgroups are the four subgroups of $\langle x\rangle$, the two reflection-containing subgroups $\langle x^2,y\rangle$ and $\langle x^2,xy\rangle$ of index two, and $D_{12}$. If a normal subgroup contains $x^ky$, it also contains $x^{k+2}y$, so it contains their product $x^2$ and has order at least six.
+\end{itemize}
+\subsection*{Counting examples}
+\begin{itemize}
+\item Over $\F_3$, there are eight choices for the nonzero first column of a matrix in $\SL_2(\F_3)$. For each, the determinant condition is a nonzero linear functional in the second column set equal to $1$, so there are three choices. Thus $|\SL_2(\F_3)|=24$.
+\item A cyclic subgroup of order $n$ has one subgroup of order $d$ for each $d\mid n$, generated by $x^{n/d}$ when $x$ generates the full subgroup. Normality in an ambient group is a separate condition.
+\end{itemize}
+
+\newpage
+\topic{9}{Rings, subrings, units, and fields}{Lectures 25--26}
+\Artin{11.1--11.3}
+\begin{itemize}
+\item Rings here are commutative with identity. A subring contains the same $0$ and $1$ and is closed under addition, additive inverses, and multiplication. In the zero ring $0=1$; in a field or integral domain $0\ne1$.
+\item The units $R^\times$ form a group under multiplication. For $n\ge2$, $\overline a\in(\Z/n\Z)^\times$ iff $\gcd(a,n)=1$, by B\'ezout's identity. In a field every nonzero element is a unit. For prime $p$, $\Z/p\Z=\F_p$ is a field; for composite $n$, $\Z/n\Z$ has nonzero zero divisors.
+\item The Gaussian integers $\Z[i]=\{a+bi:a,b\in\Z\}$ form a subring of $\C$. The norm $N(a+bi)=a^2+b^2$ is multiplicative since $N(z)=z\overline z$. A Gaussian integer is a unit iff its norm is $1$ (its conjugate is then its inverse), giving $\{\pm1,\pm i\}$.
+\end{itemize}
+
+\topic{10}{Polynomials, substitution, and ideals}{Lectures 26--28}
+\Artin{11.2--11.4}
+\begin{itemize}
+\item For $f,g\in R[x]$, $\deg(fg)\le\deg f+\deg g$ for nonzero product, with equality if the leading coefficients have nonzero product. In particular equality holds for nonzero factors over a domain. Over a ring with zero divisors the degree can drop.
+\item \textbf{Division by a monic polynomial:} if $g$ is monic of degree $d\ge1$, every $f$ has a unique expression $f=qg+r$ with $r=0$ or $\deg r<d$. The leading term of $g$ allows subtraction without dividing a coefficient. Uniqueness uses $\deg(hg)=\deg h+d$ for nonzero $h$. Over a field, the same division theorem holds for any nonzero $g$.
+\item A unital ring map preserves $1$, addition, and multiplication. The substitution principle extends $\varphi:R\to S$ and a chosen $\gamma\in S$ to the unique map $R[x]\to S$ given by $\sum a_jx^j\mapsto\sum\varphi(a_j)\gamma^j$. Its image is $(\im\varphi)[\gamma]$.
+\item An ideal is an additive subgroup closed under multiplication by arbitrary elements of $R$. The ideal $(a_1,\ldots,a_k)$ consists of the sums $\sum r_i a_i$ with $r_i\in R$. Kernels are ideals. An ideal containing a unit is all of $R$; a field therefore has exactly two ideals. Conversely, a nonzero commutative ring with exactly two ideals is a field: each nonzero $a$ has $(a)=R$, so $a$ is a unit.
+\item The ideals of $\Z$ are $d\Z$. For a field $F$, every ideal of $F[x]$ is principal: in a nonzero ideal choose a monic polynomial of least degree and divide any other element by it. A nonzero remainder would contradict minimality. A nonzero ideal has a unique monic generator.
+\item For evaluation at $\gamma=\sqrt[3]{2}$, the map $\Q[x]\to\R$ has kernel $(x^3-2)$. Indeed the monic generator divides $x^3-2$; that cubic is irreducible by the rational root test, and evaluation is not the zero map.
+\end{itemize}
+
+\newpage
+\topic{11}{Quotient rings and correspondence}{Lectures 28--31}
+\Artin{11.4--11.5; 12.2}
+\begin{itemize}
+\item In $R/I$, the classes $a+I$ and $b+I$ agree iff $a-b\in I$. Addition and multiplication use representatives. For multiplication, changing representatives changes the product by an element of $I$ because $I$ absorbs multiplication by $R$.
+\item \textbf{Universal property and first isomorphism theorem:} a map $\varphi:R\to S$ descends to $\bar\varphi:R/I\to S$, $a+I\mapsto\varphi(a)$, exactly when $I\subseteq\ker\varphi$. Its kernel is $\ker\varphi/I$, so $R/\ker\varphi\cong\im\varphi$.
+\item \textbf{Correspondence:} the ideals of $R/I$ are $J/I$ for $I\subseteq J\subseteq R$, with inverse map given by preimage under the quotient map. If $I\subseteq J$, the map $a+I\mapsto a+J$ has kernel $J/I$, giving $(R/I)/(J/I)\cong R/J$.
+\item In $F[x]/(f)$, ideals correspond to $(g)\supseteq(f)$, i.e.\ to monic divisors $g$ of $f$ (when $f\ne0$). For $t^2-1$ over $\C$, the divisors $1,t-1,t+1,t^2-1$ give four ideals.
+\item In the staged quotient $\Z[x]/(4x-5,2x^2-4)$, the relations imply $16x^2=25$ and $16x^2=32$, so $7=0$. Over $\F_7$ the first relation gives $x=3$, and the second then vanishes. The resulting quotient is $\F_7$.
+\end{itemize}
+
+\topic{12}{Monic quotients and adjoining elements}{Lectures 29--32}
+\Artin{11.2, 11.5; 12.2}
+\begin{itemize}
+\item For monic $f$ of degree $d$, every class in $R[x]/(f)$ has a unique representative $a_0+\cdots+a_{d-1}x^{d-1}$. Multiplication is followed by reduction modulo $f$. The classes of $1,x,\ldots,x^{d-1}$ form a basis over $R$.
+\item For $f\in F[x]$ of positive degree, $F[x]/(f)$ is a field iff $f$ is irreducible. If $f$ is irreducible and $h\notin(f)$, a B\'ezout identity gives an inverse for $\bar h$. If $f=ab$ with both factors of positive degree, the nonzero classes of $a,b$ multiply to zero.
+\item For $\alpha$ in a field extension of $F$, $F[\alpha]$ is the image of evaluation $F[x]\to F[\alpha]$. If $\alpha$ is algebraic, the kernel is $(f_\alpha)$: divide by the monic polynomial of least positive degree vanishing at $\alpha$. This polynomial is irreducible, since a product vanishes at $\alpha$ only if a factor vanishes there. Thus $F[\alpha]\cong F[x]/(f_\alpha)$ is itself a field, so $F[\alpha]=F(\alpha)$ and $[F(\alpha):F]=\deg f_\alpha$.
+\item In $\F_5[x]/(x^2-3)$ the defining polynomial has no root, giving a field with $25$ elements. In $\F_3[x]/(x^3-x-1)$ the cubic has no root since $a^3=a$ for $a\in\F_3$, giving a field with $27$ elements. In contrast, the classes of $x-1$ and $x+1$ are nonzero zero divisors in $\R[x]/(x^2-1)$.
+\end{itemize}
+
+\topic{13}{Integral domains, PIDs, and Euclidean domains}{Lectures 31--32}
+\Artin{11.5; 12.2}
+\begin{itemize}
+\item An integral domain is a nonzero commutative ring with no nonzero zero divisors. Equivalently, cancellation by any nonzero element is valid. Every field is a domain, and every finite domain is a field: multiplication by a fixed nonzero element is injective and hence surjective.
+\item A principal ideal domain (PID) is an integral domain in which every ideal is principal. For $a,b\in R$, a generator $d$ of $(a,b)$ is a gcd: it divides both, and any common divisor divides $d$. The ideal also gives $d=ua+vb$ for some $u,v\in R$.
+\item A Euclidean domain is an integral domain with a size function $\sigma$ on the nonzero elements such that for $b\ne0$ one can write $a=qb+r$ with $r=0$ or $\sigma(r)<\sigma(b)$. Examples: $\Z$ with absolute value, $F[x]$ with degree, and $\Z[i]$ with the norm $N$.
+\item In $\Z[i]$, round the real and imaginary parts of $a/b$ to obtain $q\in\Z[i]$ with $|a/b-q|^2\le1/2$. Then $r=a-qb$ satisfies $N(r)\le N(b)/2$, where $N(0)=0$.
+\item \textbf{Euclidean domain $\Rightarrow$ PID:} a nonzero ideal has a nonzero element $b$ of least size. Dividing each $a$ in the ideal by $b$ gives a remainder in the ideal; minimality forces it to vanish. Thus the ideal is $(b)$, and the zero ideal is $(0)$.
+\end{itemize}
+\end{document}
