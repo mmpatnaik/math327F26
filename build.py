@@ -132,6 +132,9 @@ for folder in ("notes", "hw", "exams"):
     if pdfs:
         (SITE / folder).mkdir(exist_ok=True)
         for pdf in pdfs:
+            # Lectures 32 and 33 share the Lecture 32 notes.
+            if folder == "notes" and pdf.name == "lecture-33.pdf":
+                continue
             shutil.copy2(pdf, SITE / folder / pdf.name)
 
 # Copy interactive pages (self-contained HTML) from games/.
