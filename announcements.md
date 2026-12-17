@@ -11,6 +11,12 @@
 # The site sorts by date and shows the newest first, so old announcements
 # stay on the page as a running log.
 
+## 2026-12-16
+
+The [final exam review sheet](exams/final-exam-review.pdf) is now available. The [final exam section](#final) has been updated with details on coverage and format. The exam is **closed book** and covers Lectures 1–33, with somewhat greater emphasis on ring theory. As on the midterms, short questions will be followed by longer computations and proofs.
+
+The [Homework 5 solutions](hw/hw-05-solutions.pdf) are also posted. Lectures 32 and 33 share [one set of notes](notes/lecture-32.pdf). Section 2 covers the material from Lecture 33 on integral domains, PIDs, and Euclidean domains.
+
 ## 2026-11-25
 
 [**No class on Monday, December 7.**](#dec-7-cancellation)
