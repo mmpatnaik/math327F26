@@ -13,6 +13,8 @@
 
 ## 2026-12-16
 
+**Update:** The [2026 practice final exam](exams/practice-final-2026.pdf) and [worked solutions](exams/practice-final-2026-solutions.pdf) are now available. The practice exam is designed for three hours and is worth 60 points.
+
 The [final exam review sheet](exams/final-exam-review.pdf) is now available. The [final exam section](#final) has been updated with details on coverage and format. The exam is **closed book** and covers Lectures 1–33, with somewhat greater emphasis on ring theory. As on the midterms, short questions will be followed by longer computations and proofs.
 
 The [Homework 5 solutions](hw/hw-05-solutions.pdf) are also posted. Lectures 32 and 33 share [one set of notes](notes/lecture-32.pdf). Section 2 covers the material from Lecture 33 on integral domains, PIDs, and Euclidean domains.

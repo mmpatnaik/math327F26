@@ -1,0 +1,118 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.91in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,enumitem,xcolor,fancyhdr,lastpage}
+\usepackage[hidelinks]{hyperref}
+\definecolor{blueink}{HTML}{164D78}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\docname}{Practice Final}
+\hypersetup{pdftitle={MATH 327 -- Practice Final}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textbf{MATH 327}\quad Algebra 1}
+\fancyhead[R]{\small\docname\quad $\cdot$\quad Fall 2026}
+\fancyfoot[C]{\small\thepage\ of \pageref*{LastPage}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[enumerate]{leftmargin=2em,label=\textbf{(\alph*)},itemsep=8pt,topsep=4pt}
+\newcommand{\heading}[2]{\par\medskip{\color{blueink}\large\bfseries #1\hfill\small #2\par}\vspace{-3pt}{\color{blueink}\hrule}\smallskip}
+\newcommand{\pts}[1]{\textbf{[#1 pts]}\enspace}
+\newcommand{\subhead}[1]{\par\smallskip\textbf{\color{blueink}#1}\par}
+\begin{document}
+{\LARGE\bfseries\color{blueink} Practice Final Examination}\hfill\textbf{3 hours \quad 60 points}
+
+\textbf{Closed book.} Answer all six questions on separate paper. For Questions 2--6, show your work and justify your answers. You may use results proved in class unless asked to prove them. You may use earlier parts of a question even if you did not solve them.
+
+Compose permutations from right to left. All rings are commutative with identity.
+
+\heading{1. Short questions}{12 points}
+No justification is required for this question.
+
+\subhead{A. Multiple choice \quad (1 point each)}
+Choose exactly one answer in each case.
+\begin{enumerate}[label=\textbf{A\arabic*.}]
+\item Let $\sigma=(1\,2\,3\,4\,5\,6)$ in $S_6$. What is the cycle type of $\sigma^4$?
+\[
+\text{(i) }6\qquad\quad \text{(ii) }4+2\qquad\quad
+\text{(iii) }3+3\qquad\quad\text{(iv) }2+2+2
+\]
+\item A homomorphism $G\to H$ has a kernel of order $6$. If $|G|=72$ and $|H|=36$, what is the index of its image in $H$?
+\[
+\text{(i) }2\qquad\qquad\text{(ii) }3\qquad\qquad
+\text{(iii) }6\qquad\qquad\text{(iv) }12
+\]
+\item How many elements does $\F_3[x]/(x^3-x)$ have?
+\[
+\text{(i) }3\qquad\quad\text{(ii) }9\qquad\quad
+\text{(iii) }27\qquad\quad\text{(iv) Infinitely many}
+\]
+\end{enumerate}
+\subhead{B. True or false \quad (1 point each)}
+\begin{enumerate}[label=\textbf{B\arabic*.}]
+\item If $a$ has order $9$ in a group and $a^4b=ba^4$, then $ab=ba$.
+\item The intersection of two nonzero ideals in an integral domain is nonzero.
+\item Every polynomial of degree four over a field that has no root in the field is irreducible.
+\end{enumerate}
+\subhead{C. Short answer \quad (2 points each)}
+\begin{enumerate}[label=\textbf{C\arabic*.}]
+\item Give two distinct subgroups of order $4$ in $S_4$, one cyclic and one noncyclic.
+\item Find a single positive generator for each of $(12,18)$ and $(12)\cap(18)$ in $\Z$.
+\item Find $q,r\in\Z[i]$ such that $7+4i=(3+i)q+r$ and $N(r)<N(3+i)$.
+\end{enumerate}
+\newpage
+\heading{2. Lifting subgroups}{8 points}
+Let $\varphi:G\to G'$ be a surjective homomorphism of finite groups with kernel $K$. For a subgroup $L\leq G'$, put $H=\varphi^{-1}(L)$.
+\begin{enumerate}
+\item \pts{3} Show that $H$ is a subgroup containing $K$ and that $H/K\cong L$. You may use the first isomorphism theorem.
+\item \pts{2} Prove that if $H$ is normal in $G$, then $L$ is normal in $G'$. Indicate where you use surjectivity.
+\item \pts{3} Now let $\varphi:S_4\to S_3$ be the surjection from class with kernel
+\[
+ V=\{1,(1\,2)(3\,4),(1\,3)(2\,4),(1\,4)(2\,3)\}.
+\]
+How many subgroups of order $8$ in $S_4$ contain $V$? Are any of them normal in $S_4$? You may use the correspondence theorem.
+\end{enumerate}
+\vfill
+\heading{3. Conjugation in a dihedral group}{10 points}
+Let $G=D_{18}$ be the group of symmetries of a regular nonagon. Write $x$ for rotation by $2\pi/9$ and $y$ for a reflection. Thus
+\[
+ G=\{x^i,x^iy:0\leq i<9\},\qquad x^9=y^2=1,\qquad yxy^{-1}=x^{-1}.
+\]
+\begin{enumerate}
+\item \pts{2} Determine the conjugacy class of $x^k$ for each $k$. When does this class consist of a single element?
+\item \pts{3} Compute $x^j y x^{-j}$. Deduce that all the reflections are conjugate, and write down the class equation of $G$.
+\item \pts{2} Determine the stabilizer of $y$ for the conjugation action of $G$ on itself. Give its elements.
+\item \pts{3} Determine all normal subgroups of $G$. In particular, explain why a normal subgroup containing a reflection must be all of $G$.
+\end{enumerate}
+\vfill
+\newpage
+\heading{4. A quotient of $\Z[x]$}{10 points}
+Let $I=(x^2+1,x^3+x+5)$ in $\Z[x]$.
+\begin{enumerate}
+\item \pts{3} Prove that $I=(5,x^2+1)$ and identify $\Z[x]/I$ as a quotient of $\F_5[x]$.
+\item \pts{4} Consider the homomorphism
+\[
+ \Phi:\Z[x]\longrightarrow\F_5\times\F_5,\qquad f\longmapsto(f(2),f(-2))\pmod 5.
+\]
+Prove that $\ker\Phi=I$. Show that $\Phi$ is onto by finding a polynomial of degree at most one with any prescribed pair of values.
+\item \pts{3} How many elements of $\Z[x]/I$ are units? How many are nonzero zero divisors? Explain your counts.
+\end{enumerate}
+\vfill
+\heading{5. Adjoining an element}{10 points}
+Let $\alpha=2+\sqrt{3}$ and $K=\Q[\alpha]\subset\mathbb R$.
+\begin{enumerate}
+\item \pts{3} Find the monic polynomial of minimal degree over $\Q$ which $\alpha$ satisfies.
+\item \pts{3} Show that evaluation at $\alpha$ induces an isomorphism from a quotient of $\Q[x]$ onto $K$. Deduce that $K$ is a field and give a basis over $\Q$.
+\item \pts{4} Determine all ring homomorphisms $K\to\mathbb R$ fixing $\Q$. Justify that each proposed map is well defined. Which elements of $K$ have the same image under all these maps?
+\end{enumerate}
+\vfill
+\heading{6. An ideal with two generators}{10 points}
+Put $w=\sqrt{5}$, $R=\Z[w]$ and $J=(2,1+w)$ in $R$. For $z=a+bw$ put
+$N(z)=(a+bw)(a-bw)=a^2-5b^2$. You may use that $N$ is multiplicative.
+\begin{enumerate}
+\item \pts{3} Show that $a+bw\mapsto\overline{a+b}$ defines a surjective ring homomorphism $R\to\F_2$ with kernel $J$. Deduce that $J$ is proper.
+\item \pts{2} Prove that $z$ is a unit in $R$ if and only if $N(z)=\pm1$.
+\item \pts{3} Suppose $J=(d)$. By considering $2$ and $1+w$, show that $|N(d)|=2$. \emph{Hint.} If $|N(d)|=4$, consider the norm of $2/d$.
+\item \pts{2} Reduce the norm equation modulo $5$ to obtain a contradiction. What does this tell you about whether $R$ is a PID or a Euclidean domain?
+\end{enumerate}
+\end{document}
