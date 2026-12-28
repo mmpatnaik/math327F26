@@ -11,6 +11,10 @@
 # The site sorts by date and shows the newest first, so old announcements
 # stay on the page as a running log.
 
+## 2026-12-28
+
+The [final exam class statistics](exams/final-exam-statistics.pdf) are now posted.
+
 ## 2026-12-16
 
 **Update:** The [2026 practice final exam](exams/practice-final-2026.pdf) and [worked solutions](exams/practice-final-2026-solutions.pdf) are now available. The practice exam is designed for three hours and is worth 60 points.

@@ -9,6 +9,7 @@ exams/*.pdf
 !exams/midterm-2-2026-solutions.pdf
 !exams/midterm2-exam-statistics.pdf
 !exams/midterm2-grading-rubric.pdf
+!exams/final-exam-statistics.pdf
 
 # LaTeX intermediates
 *.aux
